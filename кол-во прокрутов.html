@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Статистика генератора</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #fad0c4 0%, #ff9a9e 100%);
+            text-align: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: #8b008b;
+            text-shadow: 2px 2px 0 #ffcccb;
+            margin-bottom: 1rem;
+        }
+        .stats-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        #count-value {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 20px 0;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+        button {
+            background: linear-gradient(to right, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.4);
+            width: 100%;
+            max-width: 300px;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(238, 90, 36, 0.6);
+        }
+        button:active {
+            transform: translateY(1px);
+        }
+        .nav-back {
+            margin-top: 3rem;
+            display: inline-block;
+            color: white;
+            background: linear-gradient(to right, #8b008b, #6a006a);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(139, 0, 139, 0.4);
+            font-weight: bold;
+        }
+        .nav-back:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Статистика использования</h1>
+    
+    <div class="stats-box">
+        <p>Генератор отмазок был использован:</p>
+        <div id="count-value">0</div>
+        <button id="reset-btn">Сбросить счётчик</button>
+    </div>
+
+    <a href="index.html" class="nav-back">← Вернуться к генератору</a>
+
+    <script>
+        const countDisplay = document.getElementById('count-value');
+        const resetBtn = document.getElementById('reset-btn');
+
+        // Функция получения текущего значения
+        function getCount() {
+            return parseInt(localStorage.getItem('excuseCount') || '0', 10);
+        }
+
+        // Отображаем текущее значение при загрузке страницы
+        countDisplay.textContent = getCount();
+
+        // Кнопка сброса
+        resetBtn.addEventListener('click', function() {
+            if(confirm('Вы уверены, что хотите сбросить счётчик?')) {
+                localStorage.setItem('excuseCount', '0');
+                countDisplay.textContent = '0';
+            }
+        });
+    </script>
+</body>
+</html>

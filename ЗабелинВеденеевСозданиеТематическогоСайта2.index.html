@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<a href="https://yandex.ru/images/search?img_url=https%3A%2F%2Fimg-webcalypt.ru%2Fstorage%2Fmemes%2F102031%2F20263%2FeSwqbU4szhcgKX3dRzZH5bE5KlXijCvWfxaLvXSZC44IQs6SIY3Po4hnp89nLxbiIS4COmFA0tmu8D31JXu5TS1iuKrLuZkYHqhbKdwDmU8nsNjZfr2TeQAuDPkUzUFB.jpeg&lr=213&pos=4&rpt=simage&source=serp&text=%D1%84%D0%BE%D1%82%D0%BE%20%D1%81%20%D0%BC%D0%B5%D0%BC%D0%BD%D1%8B%D0%BC%D0%B8%20%D0%BE%D1%82%D0%BC%D0%B0%D0%B7%D0%BA%D0%B0%D0%BC%D0%B8">Перейти на фотки отмазок</a>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор отмазок</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.7;
+        }
+
+        .cloud:nth-child(1) {
+            width: 120px;
+            height: 60px;
+            top: 10%;
+            left: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(2) {
+            width: 80px;
+            height: 40px;
+            top: 30%;
+            right: 20%;
+            animation: float 12s ease-in-out infinite 2s;
+        }
+
+        .cloud:nth-child(3) {
+            width: 150px;
+            height: 70px;
+            bottom: 20%;
+            left: 25%;
+            animation: float 10s ease-in-out infinite 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 0 #ffcccb;
+            color: #8b008b;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        #excuse-display {
+            min-height: 80px;
+            font-size: 1.3rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #fff3cd;
+            border: 3px dashed #ffc107;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        button {
+            background: linear-gradient(to right, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(238, 90, 36, 0.6);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
+
+    <div class="container">
+        <h1>Генератор отмазок</h1>
+        <p>Забыл сделать домашнее задание? Не успел написать текст? Нажми кнопку и получи идеальную (но смешную) отмазку!</p>
+
+        <div id="excuse-display">Нажмите кнопку, чтобы получить отмазку</div>
+
+        <button id="generate-btn">Сгенерировать отмазку!</button>
+    </div>
+    <div style="margin: 2rem 0;">
+    <a href="table.html" id="table-link" style="
+        display: inline-block;
+        color: #8b008b;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50px;
+        box-shadow: 0 5px 15px rgba(139, 0, 139, 0.2);
+        transition: all 0.3s ease;
+    ">Посмотреть все отмазки в таблице</a>
+     <a href="stats.html" style="
+     display: inline-block;
+     color: white;
+     text-decoration: none;
+     font-size: 1.1rem;
+     padding: 10px 20px;
+     background: linear-gradient(to right, #8b008b, #6a006a);
+     border-radius: 50px;
+     box-shadow: 0 5px 15px rgba(139, 0, 139, 0.4);
+     transition: all 0.3s ease;
+ ">📊 Посмотреть статистику (сколько раз крутили)</a>
+</div>
+
+
+    <footer>Иногда нужно немного юмора</footer>
+
+    <script>
+        const excuses = [
+            "Извините, мой кот случайно удалил все файлы, пока спал на клавиатуре.",
+            "Я писал, писал, а потом внезапно понял, что это был сон.",
+            "Мой интернет решил устроить забастовку именно в тот момент.",
+            "Я ждал вдохновения, а оно застряло в пробке.",
+            "Мои пальцы забыли, как печатать — идите нафиг.",
+            "Я случайно отправил текст в параллельную вселенную.",
+            "Программа решила, что мой текст слишком хорош, и спрятала его для безопасности.",
+            "Я отвлёкся на изучение квантовой физики — это важнее.",
+            "Мои мысли улетели в космос, а вернуться забыли.",
+            "Я пытался написать идеально, но совершенству нет предела!",
+            "Клавиатура возбудилась от моих пальцев.",
+            "Я тренировал силу воли, чтобы не писать слишком быстро.",
+            "Мой мозг решил устроить технический перерыв.",
+            "Я искал идеальный шрифт, а время убежало.",
+            "Я случайно активировал режим 'творческого хаоса'.",
+            "Я, сидя в туалете, донатил детям из Африки на воду.",
+            "Девочки затащили в подвал и пристегнули меня наручниками к батарее.",
+            "Меня утащила бабайка.",
+            "Мать нашла переписку с женщинами.",
+            "Ушёл за хлебом.",
+            "Пошёл искать провод от тетради.",
+            "Гулял с друзьями.",
+            "Отвлекался на другие дела.",
+            "гУвлmил с3и дРундыв и пыяl видоЧкы."
+        ];
+
+        document.getElementById('generate-btn').addEventListener('click', function() {
+            const randomIndex = Math.floor(Math.random() * excuses.length);
+            document.getElementById('excuse-display').textContent = excuses[randomIndex];
+        });
+        document.getElementById('generate-btn').addEventListener('click', function() {
+    const randomIndex = Math.floor(Math.random() * excuses.length);
+    document.getElementById('excuse-display').textContent = excuses[randomIndex];
+    
+    // --- ДОБАВЛЕННЫЙ КОД ДЛЯ СЧЁТЧИКА ---
+    const currentCount = parseInt(localStorage.getItem('excuseCount') || '0', 10);
+    localStorage.setItem('excuseCount', currentCount + 1);
+    // -------------------------------------
+});
+
+    </script>
+</body>
+</html>
+

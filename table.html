@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список всех отмазок</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            text-align: center;
+            padding: 20px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #ff6b6b;
+            color: white;
+        }
+        tr:hover {
+            background: #fff3cd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Полный список отмазок</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Отмазка</th>
+            </tr>
+        </thead>
+        <tbody id="table-body">
+        </tbody>
+    </table>
+
+    <div style="margin-top: 2rem;">
+        <a href="#" onclick="history.back(); return false;" style="
+            display: inline-block;
+            color: white;
+            background: linear-gradient(to right, #8b008b, #6a006a);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(139, 0, 139, 0.4);
+            transition: all 0.3s ease;
+        ">← Назад</a>
+    </div>
+    
+
+    <script>
+        const excuses = [
+            "Извините, мой кот случайно удалил все файлы, пока спал на клавиатуре.",
+            "Я писал, писал, а потом внезапно понял, что это был сон.",
+            "Мой интернет решил устроить забастовку именно в тот момент.",
+            "Я ждал вдохновения, а оно застряло в пробке.",
+            "Мои пальцы забыли, как печатать — идите нафиг.",
+            "Я случайно отправил текст в параллельную вселенную.",
+            "Программа решила, что мой текст слишком хорош, и спрятала его для безопасности.",
+            "Я отвлёкся на изучение квантовой физики — это важнее.",
+            "Мои мысли улетели в космос, а вернуться забыли.",
+            "Я пытался написать идеально, но совершенству нет предела!",
+            "Клавиатура возбудилась от моих пальцев.",
+            "Я тренировал силу воли, чтобы не писать слишком быстро.",
+            "Мой мозг решил устроить технический перерыв.",
+            "Я искал идеальный шрифт, а время убежало.",
+            "Я случайно активировал режим 'творческого хаоса'.",
+            "Я, сидя в туалете, донатил детям из Африки на воду.",
+            "Девочки затащили в подвал и пристегнули меня наручниками к батарее.",
+            "Меня утащила бабайка.",
+            "Мать нашла переписку с женщинами.",
+            "Ушёл за хлебом.",
+            "Пошёл искать провод от тетради.",
+            "Гулял с друзьями.",
+            "Отвлекался на другие дела.",
+            "гУвлmил с3и дРундыв и пыяl видоЧкы."
+        ];
+
+        const tableBody = document.getElementById('table-body');
+        excuses.forEach((excuse, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${excuse}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    </script>
+</body>
+</html>
